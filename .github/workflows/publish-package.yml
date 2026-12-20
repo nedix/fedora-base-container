@@ -42,6 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: fedora-matrix
     strategy:
+      fail-fast: false
       matrix:
         fedora_version: ${{ fromJSON(needs.fedora-matrix.outputs.fedora_versions) }}
     steps:

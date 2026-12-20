@@ -11,6 +11,7 @@ RUN sed -E \
         -e "s|(\[main\])|\1\nmax_parallel_downloads=10|" \
         -e "s|(\[main\])|\1\nmetadata_expire=-1|" \
         -i /etc/dnf/dnf.conf \
+    && mv /etc/yum.repos.d/* /usr/share/dnf5/repos.d/ || true \
     && rm /usr/share/dnf5/repos.d/fedora-cisco-openh264.repo \
     && dnf makecache --refresh \
     && dnf install -y \

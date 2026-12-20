@@ -11,12 +11,13 @@ RUN sed -E \
         -e "s|(\[main\])|\1\nmax_parallel_downloads=10|" \
         -e "s|(\[main\])|\1\nmetadata_expire=-1|" \
         -i /etc/dnf/dnf.conf \
-    && mv /etc/yum.repos.d/* /usr/share/dnf5/repos.d/ || true \
     && rm /usr/share/dnf5/repos.d/fedora-cisco-openh264.repo \
+    || rm /etc/yum.repos.d/fedora-cisco-openh264.repo \
     && dnf makecache --refresh \
     && dnf install -y \
         dnf5-plugins \
         "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${FEDORA_VERSION}.noarch.rpm" \
+    && mv /etc/yum.repos.d/* /usr/share/dnf5/repos.d/ || true \
     && for FEDORA_VERSION_N in $(seq $(( FEDORA_VERSION - 2 )) "$FEDORA_VERSION"); do \
         sed -E \
             -e "s|\\\$releasever|${FEDORA_VERSION_N}|g" \

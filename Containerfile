@@ -43,12 +43,6 @@ RUN mv /usr/share/dnf5/repos.d/* /etc/yum.repos.d/ || true \
             > "/etc/yum.repos.d/fedora-${FEDORA_VERSION_N}-rpmfusion-free-updates.repo" \
         && dnf config-manager setopt "fedora-${FEDORA_VERSION_N}-rpmfusion-free-updates.enabled=1" \
     ; done \
-    && dnf config-manager setopt "fedora.enabled=0" \
-    && dnf config-manager setopt "updates.enabled=0" \
-    && dnf config-manager setopt "updates-testing.enabled=0" \
-    && dnf config-manager setopt "rpmfusion-free.enabled=0" \
-    && dnf config-manager setopt "rpmfusion-free-updates.enabled=0" \
-    && dnf config-manager setopt "rpmfusion-free-updates-testing.enabled=0" \
     && rm \
         /etc/yum.repos.d/fedora.repo \
         /etc/yum.repos.d/fedora-updates.repo \

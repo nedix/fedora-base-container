@@ -41,6 +41,12 @@ RUN sed -E \
             /usr/share/dnf5/repos.d/rpmfusion-free-updates.repo \
             > "/usr/share/dnf5/repos.d/fedora-${FEDORA_VERSION_N}-rpmfusion-free-updates.repo" \
         && dnf config-manager setopt "fedora-${FEDORA_VERSION_N}-rpmfusion-free-updates.enabled=1" \
+        && if [ "$FEDORA_VERSION_N" != "$FEDORA_VERSION" ]; then \
+            dnf config-manager setopt "fedora-${FEDORA_VERSION_N}.priority=100" \
+            && dnf config-manager setopt "fedora-${FEDORA_VERSION_N}-updates.priority=100" \
+            && dnf config-manager setopt "fedora-${FEDORA_VERSION_N}-rpmfusion-free.priority=100" \
+            && dnf config-manager setopt "fedora-${FEDORA_VERSION_N}-rpmfusion-free-updates.priority=100" \
+        ; fi \
     ; done \
     && rm \
         /usr/share/dnf5/repos.d/fedora.repo \
